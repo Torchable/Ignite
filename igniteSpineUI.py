@@ -1,10 +1,10 @@
-# Ignite Spine Rigger UI
+# Flint and Steel Auto Rigger UI - Spine
 #
-# Creates the UI for assigning guide joints and building the FK/IK spine.
-# The UI only gathers the build settings, the actual rig building lives in
-# igniteSpineRig.py.
-#
-# This UI script was built with the assistance of Claude Code
+# By Colin Cheng
+
+# Creates UI for assigning joints to create a spine FK/IK rig.
+
+# Credits to Gnomon Workshop for creating the classes that taught me how to start this.
 
 import importlib
 
@@ -75,7 +75,7 @@ def build_data_frame(window, main_layout):
                                              (3, 'both', 5)],
                                parent=dataframe)
 
-    # label text
+    # labels
     cmds.text(label='Alias', align='left', font='boldLabelFont')
     cmds.text(label='Guide', align='left', font='boldLabelFont')
     cmds.text(label='Load', align='left', font='boldLabelFont')
@@ -137,8 +137,9 @@ def build_arguments_frame(window, main_layout):
                                 columnOffset=[(1, 'both', 5), (2, 'both', 0),
                                               (3, 'both', 5), (4, 'both', 5)],
                                 parent=baf_col)
-    # Setting to determine primary axis (aims down the chain, default Y for
-    # a spine that runs up the character)
+    
+    # Setting to determine primary axis (default primary: Y)
+    
     cmds.text(label='Primary Axis', align='left', font='boldLabelFont',
               height=30, parent=prcl)
     pa_col = cmds.radioCollection(nci=6, parent=prcl)
