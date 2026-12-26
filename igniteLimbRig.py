@@ -11,7 +11,6 @@ from maya import cmds
 import math
 import importlib
 import ignite.shelfUtils as igUtils
-import ignite.igniteUI as igUI
 
 importlib.reload(igUtils)
 
